@@ -373,7 +373,7 @@ namespace SSXMultiTool
                             try
                             {
                                 //ogPS2Model.NormalAverage = ImportAverageNormalMPF.Checked;
-                                //ogPS2Model.BoneUpdate = BoneUpdateCheckMPF.Checked;
+                                ogPS2Model.BoneUpdate = BoneUpdateCheckMPF.Checked;
                                 ogPS2Model.StartRegenMesh(TempCombiner, MPFList.SelectedIndex, Highmodel);
 
                                 UpdateDataPS2();
