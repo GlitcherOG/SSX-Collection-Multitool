@@ -208,10 +208,5 @@ namespace SSXMultiTool
                 SlashToggle.Text = "Slash: /";
             }
         }
-
-        private void toolStripDropDownButton1_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

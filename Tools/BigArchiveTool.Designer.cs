@@ -80,7 +80,6 @@
             toolStripDropDownButton1.Name = "toolStripDropDownButton1";
             toolStripDropDownButton1.Size = new Size(38, 22);
             toolStripDropDownButton1.Text = "File";
-            toolStripDropDownButton1.Click += toolStripDropDownButton1_Click;
             // 
             // LoadBigArchive
             // 
