@@ -33,7 +33,14 @@ namespace SSXMultiTool.Tools
                     };
                     if (openFileDialog1.ShowDialog() == CommonFileDialogResult.Ok)
                     {
+                        if(Directory.Exists(Application.StartupPath + "/TempAudio"))
+                        {
+                            Directory.Delete(Application.StartupPath + "/TempAudio", true);
+                        }
+
                         Directory.CreateDirectory(Application.StartupPath + "/TempAudio");
+
+
                         File.Copy(openFileDialog.FileName, Application.StartupPath + "/TempAudio/Audio.bnk");
                         File.Copy(Application.StartupPath + "/sx.exe", Application.StartupPath + "/TempAudio/sx.exe");
 
