@@ -38,7 +38,7 @@ namespace SSXMultiTool
                 charHandler.Load(openFileDialog.FileName, (CharDB.InfoMode)charcomboBox1.SelectedIndex);
                 for (int i = 0; i < charHandler.InfoList.Count; i++)
                 {
-                    charBox1.Items.Add(charHandler.InfoList[i].LongName);
+                    charBox1.Items.Add(charHandler.InfoList[i].Name);
                 }
             }
         }
@@ -49,23 +49,23 @@ namespace SSXMultiTool
             {
                 CharDB.Info temp = new CharDB.Info
                 {
-                    FirstNameEnglish = chartextBox0.Text,
-                    LongName = chartextBox1.Text,
-                    FirstName = chartextBox2.Text,
+                    ShortNameEnglish = chartextBox0.Text,
+                    Name = chartextBox1.Text,
+                    ShortName = chartextBox2.Text,
                     NickName = chartextBox3.Text,
                     BloodType = chartextBox4.Text,
                     Height = chartextBox5.Text,
                     Nationality = chartextBox6.Text,
                     Weight = (uint)charnumericUpDown1.Value,
-                    Stance = (uint)charnumericUpDown2.Value,
-                    ModelSize = (int)charnumericUpDown3.Value,
-                    Gender = (uint)charnumericUpDown4.Value,
+                    IsGoofyFoot = (uint)charnumericUpDown2.Value,
+                    Scale = (int)charnumericUpDown3.Value,
+                    IsFemale = (uint)charnumericUpDown4.Value,
                     Age = (uint)charnumericUpDown5.Value,
                     Position = (uint)charnumericUpDown6.Value
                 };
                 charHandler.InfoList[charBox1.SelectedIndex] = temp;
                 int temp1 = charBox1.SelectedIndex;
-                charBox1.Items[temp1] = temp.LongName;
+                charBox1.Items[temp1] = temp.Name;
             }
         }
 
@@ -75,17 +75,17 @@ namespace SSXMultiTool
             {
                 DisableUpdate = true;
                 CharDB.Info temp = charHandler.InfoList[charBox1.SelectedIndex];
-                chartextBox0.Text = temp.FirstNameEnglish;
-                chartextBox1.Text = temp.LongName;
-                chartextBox2.Text = temp.FirstName;
+                chartextBox0.Text = temp.ShortNameEnglish;
+                chartextBox1.Text = temp.Name;
+                chartextBox2.Text = temp.ShortName;
                 chartextBox3.Text = temp.NickName;
                 chartextBox4.Text = temp.BloodType;
                 chartextBox5.Text = temp.Height;
                 chartextBox6.Text = temp.Nationality;
                 charnumericUpDown1.Value = temp.Weight;
-                charnumericUpDown2.Value = temp.Stance;
-                charnumericUpDown3.Value = temp.ModelSize;
-                charnumericUpDown4.Value = temp.Gender;
+                charnumericUpDown2.Value = temp.IsGoofyFoot;
+                charnumericUpDown3.Value = temp.Scale;
+                charnumericUpDown4.Value = temp.IsFemale;
                 charnumericUpDown5.Value = temp.Age;
                 charnumericUpDown6.Value = temp.Position;
                 DisableUpdate = false;

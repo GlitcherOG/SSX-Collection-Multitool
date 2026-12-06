@@ -443,7 +443,7 @@
             label90.Name = "label90";
             label90.Size = new Size(201, 15);
             label90.TabIndex = 28;
-            label90.Text = "English Name (Japanese/Korea Only)";
+            label90.Text = "English Short Name (Japanese/Korea Only)";
             // 
             // charLoad
             // 
@@ -512,7 +512,7 @@
             label10.Name = "label10";
             label10.Size = new Size(64, 15);
             label10.TabIndex = 19;
-            label10.Text = "Model Size";
+            label10.Text = "Scale";
             // 
             // charnumericUpDown4
             // 
@@ -531,7 +531,7 @@
             label9.Name = "label9";
             label9.Size = new Size(45, 15);
             label9.TabIndex = 17;
-            label9.Text = "Gender";
+            label9.Text = "Is Female";
             // 
             // charnumericUpDown2
             // 
@@ -550,7 +550,7 @@
             label8.Name = "label8";
             label8.Size = new Size(42, 15);
             label8.TabIndex = 15;
-            label8.Text = "Stance";
+            label8.Text = "Is Goofy Foot";
             // 
             // charnumericUpDown1
             // 
@@ -666,7 +666,7 @@
             label2.Name = "label2";
             label2.Size = new Size(80, 15);
             label2.TabIndex = 3;
-            label2.Text = "Display Name";
+            label2.Text = "Short Name";
             // 
             // chartextBox1
             // 
@@ -686,7 +686,7 @@
             label1.Name = "label1";
             label1.Size = new Size(69, 15);
             label1.TabIndex = 1;
-            label1.Text = "Long Name";
+            label1.Text = "Name";
             // 
             // charBox1
             // 
