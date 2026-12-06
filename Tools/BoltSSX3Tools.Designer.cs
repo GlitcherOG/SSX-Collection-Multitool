@@ -260,7 +260,7 @@
             ItemIDLabel.Name = "ItemIDLabel";
             ItemIDLabel.Size = new Size(45, 15);
             ItemIDLabel.TabIndex = 58;
-            ItemIDLabel.Text = "Item ID";
+            ItemIDLabel.Text = "Bolt ID";
             // 
             // label34
             // 
@@ -295,7 +295,7 @@
             ParentItemIDLabel.Name = "ParentItemIDLabel";
             ParentItemIDLabel.Size = new Size(82, 15);
             ParentItemIDLabel.TabIndex = 60;
-            ParentItemIDLabel.Text = "Parent Item ID";
+            ParentItemIDLabel.Text = "Parent Bolt ID";
             // 
             // label33
             // 
@@ -304,7 +304,7 @@
             label33.Name = "label33";
             label33.Size = new Size(100, 15);
             label33.TabIndex = 92;
-            label33.Text = "Model Shadow ID";
+            label33.Text = "Model Shadow";
             // 
             // BoltUnkownFour
             // 
@@ -340,7 +340,7 @@
             label32.Name = "label32";
             label32.Size = new Size(101, 15);
             label32.TabIndex = 90;
-            label32.Text = "Model Low Res ID";
+            label32.Text = "Model Low";
             // 
             // BoltCat
             // 
@@ -368,7 +368,7 @@
             label31.Name = "label31";
             label31.Size = new Size(103, 15);
             label31.TabIndex = 88;
-            label31.Text = "Model Med Res ID";
+            label31.Text = "Model Medium";
             // 
             // BoltModelID
             // 
@@ -394,7 +394,7 @@
             label30.Name = "label30";
             label30.Size = new Size(105, 15);
             label30.TabIndex = 86;
-            label30.Text = "Model High Res ID";
+            label30.Text = "Model High";
             // 
             // BoltMenuOrder
             // 
@@ -456,7 +456,7 @@
             label22.Name = "label22";
             label22.Size = new Size(63, 15);
             label22.TabIndex = 70;
-            label22.Text = "PolyCount";
+            label22.Text = "Item Limit Weight";
             // 
             // label28
             // 
@@ -465,7 +465,7 @@
             label28.Name = "label28";
             label28.Size = new Size(74, 15);
             label28.TabIndex = 82;
-            label28.Text = "Unkown Int6";
+            label28.Text = "Flags";
             // 
             // BoltFillBar
             // 
@@ -533,7 +533,7 @@
             label24.Name = "label24";
             label24.Size = new Size(55, 15);
             label24.TabIndex = 74;
-            label24.Text = "Model ID";
+            label24.Text = "Part Slot";
             // 
             // label26
             // 
@@ -802,7 +802,7 @@
             EquipLinksEquip.Name = "EquipLinksEquip";
             EquipLinksEquip.Size = new Size(56, 19);
             EquipLinksEquip.TabIndex = 14;
-            EquipLinksEquip.Text = "Equip";
+            EquipLinksEquip.Text = "On Equip";
             EquipLinksEquip.UseVisualStyleBackColor = true;
             EquipLinksEquip.CheckedChanged += EquipLinksUpdated;
             // 
@@ -833,7 +833,7 @@
             label3.Name = "label3";
             label3.Size = new Size(50, 15);
             label3.TabIndex = 9;
-            label3.Text = "Set Item";
+            label3.Text = "Target Item";
             // 
             // EquipLinkSetBool
             // 
@@ -842,7 +842,7 @@
             EquipLinkSetBool.Name = "EquipLinkSetBool";
             EquipLinkSetBool.Size = new Size(110, 19);
             EquipLinkSetBool.TabIndex = 8;
-            EquipLinkSetBool.Text = "Set Equip Status";
+            EquipLinkSetBool.Text = "Target Equipped";
             EquipLinkSetBool.UseVisualStyleBackColor = true;
             EquipLinkSetBool.CheckedChanged += EquipLinksUpdated;
             // 
@@ -862,7 +862,7 @@
             label2.Name = "label2";
             label2.Size = new Size(41, 15);
             label2.TabIndex = 6;
-            label2.Text = "If Item";
+            label2.Text = "Condition Item";
             // 
             // EquipLinkIfBool
             // 
@@ -871,7 +871,7 @@
             EquipLinkIfBool.Name = "EquipLinkIfBool";
             EquipLinkIfBool.Size = new Size(152, 19);
             EquipLinkIfBool.TabIndex = 5;
-            EquipLinkIfBool.Text = "If item state is Equipped";
+            EquipLinkIfBool.Text = "Condition Item Equipped";
             EquipLinkIfBool.UseVisualStyleBackColor = true;
             EquipLinkIfBool.CheckedChanged += EquipLinksUpdated;
             // 

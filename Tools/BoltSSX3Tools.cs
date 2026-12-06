@@ -89,19 +89,19 @@ namespace SSXMultiTool.Tools
                     {
                         pos = i;
                         //Check Parent Node
-                        if (temp.entries[i].ParentID == -1)
+                        if (temp.entries[i].ParentBoltID == -1)
                         {
                             Parented[i] = true;
-                            BoltPS2TreeView.Nodes.Add(i.ToString(), temp.entries[i].ItemID.ToString() + " - " + temp.entries[i].itemName);
+                            BoltPS2TreeView.Nodes.Add(i.ToString(), temp.entries[i].BoltID.ToString() + " - " + temp.entries[i].Name);
                         }
                         else
                         {
                             for (int a = 0; a < BoltPS2TreeView.Nodes.Count; a++)
                             {
-                                if (temp.entries[int.Parse(BoltPS2TreeView.Nodes[a].Name)].ItemID == temp.entries[i].ParentID)
+                                if (temp.entries[int.Parse(BoltPS2TreeView.Nodes[a].Name)].BoltID == temp.entries[i].ParentBoltID)
                                 {
                                     Parented[i] = true;
-                                    BoltPS2TreeView.Nodes[a].Nodes.Add(i.ToString(), temp.entries[i].ItemID.ToString() + " - " + temp.entries[i].itemName);
+                                    BoltPS2TreeView.Nodes[a].Nodes.Add(i.ToString(), temp.entries[i].BoltID.ToString() + " - " + temp.entries[i].Name);
                                     break;
                                 }
                                 else
@@ -139,10 +139,10 @@ namespace SSXMultiTool.Tools
 
             for (int i = 0; i < Parent.Nodes.Count; i++)
             {
-                if (temp.entries[int.Parse(Parent.Nodes[i].Name)].ItemID == item.ParentID)
+                if (temp.entries[int.Parse(Parent.Nodes[i].Name)].BoltID == item.ParentBoltID)
                 {
                     Parented[pos] = true;
-                    Parent.Nodes[i].Nodes.Add(id.ToString(), item.ItemID.ToString() + " - " + item.itemName);
+                    Parent.Nodes[i].Nodes.Add(id.ToString(), item.BoltID.ToString() + " - " + item.Name);
                     return true;
                 }
                 else
@@ -174,9 +174,9 @@ namespace SSXMultiTool.Tools
             {
                 for (int j = 0; j < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; j++)
                 {
-                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].defaultOutfits[i].ItemID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].ItemID)
+                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].defaultOutfits[i].BoltID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].BoltID)
                     {
-                        DefaultOutfitList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].itemName);
+                        DefaultOutfitList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].Name);
                         break;
                     }
                 }
@@ -187,28 +187,28 @@ namespace SSXMultiTool.Tools
 
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             {
-                DefaultOutfitItem.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+                DefaultOutfitItem.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             }
 
             EquipLinkIf.Items.Clear();
             EquipLinkIf.Items.Add("None");
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             {
-                EquipLinkIf.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+                EquipLinkIf.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             }
 
             EquipLinkSet.Items.Clear();
 
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             {
-                EquipLinkSet.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+                EquipLinkSet.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             }
 
             HandComboList.Items.Clear();
             HandComboList.Items.Add("None");
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             {
-                HandComboList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+                HandComboList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             }
         }
 
@@ -229,13 +229,13 @@ namespace SSXMultiTool.Tools
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks.Count; i++)
             {
                 //ID
-                if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].MainItemID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[Index].ItemID)
+                if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].BoltID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[Index].BoltID)
                 {
                     for (int j = 0; j < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; j++)
                     {
-                        if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].SecondaryItemID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].ItemID)
+                        if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].TargetBoltID == BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].BoltID)
                         {
-                            EquipLinkList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].SecondaryItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].itemName);
+                            EquipLinkList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].TargetBoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[j].Name);
                             EquipList.Add(i);
                             break;
                         }
@@ -254,13 +254,13 @@ namespace SSXMultiTool.Tools
                     int ItemIndex = int.Parse(BoltPS2TreeView.SelectedNode.Name);
                     int EquipIndex = EquipList[EquipLinkList.SelectedIndex];
 
-                    EquipLinksEquip.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].MainItemEquip == 1;
+                    EquipLinksEquip.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].OnEquip == 1;
 
-                    EquipLinkIf.SelectedIndex = BoltPS2Handler.GetItemIndex(BoltCharacter.SelectedIndex, BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].IfEquipID) + 1;
-                    EquipLinkIfBool.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].IfEquipBool == 1;
+                    EquipLinkIf.SelectedIndex = BoltPS2Handler.GetItemIndex(BoltCharacter.SelectedIndex, BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].ConditionBoltID) + 1;
+                    EquipLinkIfBool.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].ConditionEquipped == 1;
 
-                    EquipLinkSet.SelectedIndex = BoltPS2Handler.GetItemIndex(BoltCharacter.SelectedIndex, BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].SecondaryItemID);
-                    EquipLinkSetBool.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].SecondaryItemEquip == 1;
+                    EquipLinkSet.SelectedIndex = BoltPS2Handler.GetItemIndex(BoltCharacter.SelectedIndex, BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].TargetBoltID);
+                    EquipLinkSetBool.Checked = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex].TargetEquipped == 1;
                 }
                 else
                 {
@@ -284,25 +284,25 @@ namespace SSXMultiTool.Tools
 
                 var EquipLink = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex];
 
-                EquipLink.MainItemEquip = EquipLinksEquip.Checked ? 1 : 0;
+                EquipLink.OnEquip = EquipLinksEquip.Checked ? 1 : 0;
 
                 if (EquipLinkIf.SelectedIndex > 0)
                 {
-                    EquipLink.IfEquipID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkIf.SelectedIndex - 1].ItemID;
+                    EquipLink.ConditionBoltID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkIf.SelectedIndex - 1].BoltID;
                 }
                 else
                 {
-                    EquipLink.IfEquipID = -1;
+                    EquipLink.ConditionBoltID = -1;
                 }
-                EquipLink.IfEquipBool = EquipLinkIfBool.Checked ? 1 : 0;
+                EquipLink.ConditionEquipped = EquipLinkIfBool.Checked ? 1 : 0;
 
                 if (EquipLinkSet.SelectedIndex != -1)
                 {
-                    EquipLink.SecondaryItemID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].ItemID;
+                    EquipLink.TargetBoltID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].BoltID;
 
-                    EquipLinkList.Items[EquipLinkList.SelectedIndex] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].itemName;
+                    EquipLinkList.Items[EquipLinkList.SelectedIndex] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[EquipLinkSet.SelectedIndex].Name;
                 }
-                EquipLink.SecondaryItemEquip = EquipLinkSetBool.Checked ? 1 : 0;
+                EquipLink.TargetEquipped = EquipLinkSetBool.Checked ? 1 : 0;
 
                 BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[EquipIndex] = EquipLink;
 
@@ -330,13 +330,13 @@ namespace SSXMultiTool.Tools
 
                 var Item = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].defaultOutfits[DefaultOutfitList.SelectedIndex];
 
-                Item.ItemID = ItemID;
+                Item.BoltID = ItemID;
 
                 for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID == ItemID)
+                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID == ItemID)
                     {
-                        Item.CategoryID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].CharacterID;
+                        Item.ClassID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].CharacterID;
                         break;
                     }
                 }
@@ -358,8 +358,8 @@ namespace SSXMultiTool.Tools
                 BoltUnkownOne.Value = BoltPS2Handler.characters[Index1].entries[Index].unkownInt1;
                 BoltUnlock.Value = BoltPS2Handler.characters[Index1].entries[Index].UnlockCondition;
                 BoltUnkownTwo.Value = BoltPS2Handler.characters[Index1].entries[Index].TextureType;
-                BoltUnkownThree.Value = BoltPS2Handler.characters[Index1].entries[Index].ItemID;
-                BoltUnkownFour.Value = BoltPS2Handler.characters[Index1].entries[Index].ParentID;
+                BoltUnkownThree.Value = BoltPS2Handler.characters[Index1].entries[Index].BoltID;
+                BoltUnkownFour.Value = BoltPS2Handler.characters[Index1].entries[Index].ParentBoltID;
                 try
                 {
                     BoltCat.Value = BoltPS2Handler.characters[Index1].entries[Index].category;
@@ -371,24 +371,24 @@ namespace SSXMultiTool.Tools
                 BoltBuy.Checked = BoltPS2Handler.characters[Index1].entries[Index].buyable;
                 BoltMenuOrder.Value = BoltPS2Handler.characters[Index1].entries[Index].menuOrder;
                 BoltUnkown7.Value = BoltPS2Handler.characters[Index1].entries[Index].unkownInt5;
-                BoltFillBar.Value = BoltPS2Handler.characters[Index1].entries[Index].weight;
+                BoltFillBar.Value = BoltPS2Handler.characters[Index1].entries[Index].ItemLimitWeight;
                 BoltCost.Value = BoltPS2Handler.characters[Index1].entries[Index].Cost;
-                BoltFileID.Value = BoltPS2Handler.characters[Index1].entries[Index].FileID;
+                BoltFileID.Value = BoltPS2Handler.characters[Index1].entries[Index].PartSlot;
 
                 BoltSpecialOne.Value = BoltPS2Handler.characters[Index1].entries[Index].SpecialID;
                 BoltSpecialTwo.Value = BoltPS2Handler.characters[Index1].entries[Index].SpecialID2;
                 BoltSpecialThree.Value = BoltPS2Handler.characters[Index1].entries[Index].SpecialID3;
 
-                BoltName.Text = BoltPS2Handler.characters[Index1].entries[Index].itemName;
-                BoltModelID.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelID;
-                BoltModelIDTwo.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelID2;
-                BoltModelIDThree.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelID3;
-                BoltModelIDFour.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelID4;
+                BoltName.Text = BoltPS2Handler.characters[Index1].entries[Index].Name;
+                BoltModelID.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelHigh;
+                BoltModelIDTwo.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelMedium;
+                BoltModelIDThree.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelLow;
+                BoltModelIDFour.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelShadow;
                 BoltModelPath.Text = BoltPS2Handler.characters[Index1].entries[Index].ModelPath;
                 BoltTexturePath.Text = BoltPS2Handler.characters[Index1].entries[Index].TexturePath;
                 BoltIconPath.Text = BoltPS2Handler.characters[Index1].entries[Index].SmallIcon;
 
-                BoltUnkown9.Value = BoltPS2Handler.characters[Index1].entries[Index].unkownInt6;
+                BoltUnkown9.Value = BoltPS2Handler.characters[Index1].entries[Index].Flags;
 
                 GenerateEquipLink();
                 //LoadImages();
@@ -396,11 +396,11 @@ namespace SSXMultiTool.Tools
                 HandComboList.SelectedIndex = 0;
 
                 //Hand Data
-                for (int i = 0; i < BoltPS2Handler.characters[Index1].handMatch.Count; i++)
+                for (int i = 0; i < BoltPS2Handler.characters[Index1].nisModelPairs.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[Index1].handMatch[i].LeftHand == BoltPS2Handler.characters[Index1].entries[Index].ItemID)
+                    if (BoltPS2Handler.characters[Index1].nisModelPairs[i].NisBoltID == BoltPS2Handler.characters[Index1].entries[Index].BoltID)
                     {
-                        HandComboList.SelectedIndex = BoltPS2Handler.GetItemIndex(Index1, BoltPS2Handler.characters[Index1].handMatch[i].RightHand) + 1;
+                        HandComboList.SelectedIndex = BoltPS2Handler.GetItemIndex(Index1, BoltPS2Handler.characters[Index1].nisModelPairs[i].RaceBoltID) + 1;
                     }
                 }
 
@@ -448,37 +448,37 @@ namespace SSXMultiTool.Tools
 
         public void UpdateListBoxOneEntry(int CharID, int IndexID)
         {
-            DefaultOutfitItem.Items[IndexID] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].itemName;
-            EquipLinkIf.Items[IndexID + 1] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].itemName;
-            EquipLinkSet.Items[IndexID] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].itemName;
-            HandComboList.Items[IndexID + 1] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].itemName;
+            DefaultOutfitItem.Items[IndexID] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].Name;
+            EquipLinkIf.Items[IndexID + 1] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].Name;
+            EquipLinkSet.Items[IndexID] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].Name;
+            HandComboList.Items[IndexID + 1] = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[IndexID].Name;
 
             //DefaultOutfitItem.Items.Clear();
 
             //for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             //{
-            //    DefaultOutfitItem.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+            //    DefaultOutfitItem.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             //}
 
             //EquipLinkIf.Items.Clear();
             //EquipLinkIf.Items.Add("None");
             //for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             //{
-            //    EquipLinkIf.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+            //    EquipLinkIf.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             //}
 
             //EquipLinkSet.Items.Clear();
 
             //for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             //{
-            //    EquipLinkSet.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+            //    EquipLinkSet.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             //}
 
             //HandComboList.Items.Clear();
             //HandComboList.Items.Add("None");
             //for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             //{
-            //    HandComboList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].itemName);
+            //    HandComboList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].Name);
             //}
         }
 
@@ -492,7 +492,7 @@ namespace SSXMultiTool.Tools
             var Char = BoltPS2Handler.characters[Index1];
             var tempEntry = Char.entries[Index];
 
-            BoltPS2TreeView.SelectedNode.Text = tempEntry.ItemID + " - " + tempEntry.itemName;
+            BoltPS2TreeView.SelectedNode.Text = tempEntry.BoltID + " - " + tempEntry.Name;
             UpdateListBoxOneEntry(Index1, Index);
         }
 
@@ -507,10 +507,10 @@ namespace SSXMultiTool.Tools
 
                 var Char = BoltPS2Handler.characters[Index1];
                 var tempEntry = Char.entries[Index];
-                var OldEntryID = Char.entries[Index].ItemID;
+                var OldEntryID = Char.entries[Index].BoltID;
                 var NewEntryID = (int)BoltUnkownThree.Value;
 
-                var OldParentID = Char.entries[Index].ParentID;
+                var OldParentID = Char.entries[Index].ParentBoltID;
                 var NewParentID = (int)BoltUnkownFour.Value;
 
                 ItemIDLabel.Text = "Item ID";
@@ -523,7 +523,7 @@ namespace SSXMultiTool.Tools
                     bool ValidID = true;
                     for (int i = 0; i < Char.entries.Count; i++)
                     {
-                        if (NewEntryID == Char.entries[i].ItemID)
+                        if (NewEntryID == Char.entries[i].BoltID)
                         {
                             ValidID = false;
                             break;
@@ -537,7 +537,7 @@ namespace SSXMultiTool.Tools
                         return;
                     }
                     //Update Data
-                    tempEntry.ItemID = (int)BoltUnkownThree.Value;
+                    tempEntry.BoltID = (int)BoltUnkownThree.Value;
                     UpdateListBoxOneEntry(Index1, Index);
                 }
                 else if (OldParentID != NewParentID || (OldParentID != -1 && NewParentID == -1))
@@ -549,7 +549,7 @@ namespace SSXMultiTool.Tools
                         bool ValidID = false;
                         for (int i = 0; i < Char.entries.Count; i++)
                         {
-                            if (NewParentID == Char.entries[i].ItemID)
+                            if (NewParentID == Char.entries[i].BoltID)
                             {
                                 ValidID = BoltPS2Handler.ItemParentIDValid(Index1, OldEntryID, NewParentID);
                                 break;
@@ -564,7 +564,7 @@ namespace SSXMultiTool.Tools
                         }
                     }
 
-                    tempEntry.ParentID = (int)BoltUnkownFour.Value;
+                    tempEntry.ParentBoltID = (int)BoltUnkownFour.Value;
                 }
                 else
                 {
@@ -575,7 +575,7 @@ namespace SSXMultiTool.Tools
                 Char.entries[Index] = tempEntry;
 
                 //Update Text
-                BoltPS2TreeView.SelectedNode.Text = tempEntry.ItemID + " - " + Char.entries[Index].itemName;
+                BoltPS2TreeView.SelectedNode.Text = tempEntry.BoltID + " - " + Char.entries[Index].Name;
 
                 if (OldParentID != NewParentID)
                 {
@@ -589,7 +589,7 @@ namespace SSXMultiTool.Tools
                     {
                         if (StartOfItem)
                         {
-                            if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ParentID != NewParentID)
+                            if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ParentBoltID != NewParentID)
                             {
                                 Found = true;
                                 BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Insert(i, TempEntry);
@@ -598,7 +598,7 @@ namespace SSXMultiTool.Tools
                         }
                         else
                         {
-                            if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ParentID == NewParentID)
+                            if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ParentBoltID == NewParentID)
                             {
                                 StartOfItem = true;
                             }
@@ -621,9 +621,9 @@ namespace SSXMultiTool.Tools
                         TempEntry.category = NewEntryID;
                     }
 
-                    if (tempEntry.ParentID == OldEntryID)
+                    if (tempEntry.ParentBoltID == OldEntryID)
                     {
-                        TempEntry.ParentID = NewEntryID;
+                        TempEntry.ParentBoltID = NewEntryID;
                     }
 
                     Char.entries[i] = TempEntry;
@@ -633,9 +633,9 @@ namespace SSXMultiTool.Tools
                 for (int i = 0; i < Char.defaultOutfits.Count; i++)
                 {
                     var Equip = Char.defaultOutfits[i];
-                    if (Equip.ItemID == OldEntryID)
+                    if (Equip.BoltID == OldEntryID)
                     {
-                        Equip.ItemID = NewEntryID;
+                        Equip.BoltID = NewEntryID;
                     }
                     Char.defaultOutfits[i] = Equip;
                 }
@@ -644,17 +644,17 @@ namespace SSXMultiTool.Tools
                 for (int i = 0; i < Char.equipLinks.Count; i++)
                 {
                     var Equip = Char.equipLinks[i];
-                    if (Equip.MainItemID == OldEntryID)
+                    if (Equip.BoltID == OldEntryID)
                     {
-                        Equip.MainItemID = NewEntryID;
+                        Equip.BoltID = NewEntryID;
                     }
-                    if (Equip.SecondaryItemEquip == OldEntryID)
+                    if (Equip.TargetEquipped == OldEntryID)
                     {
-                        Equip.SecondaryItemEquip = NewEntryID;
+                        Equip.TargetEquipped = NewEntryID;
                     }
-                    if (Equip.IfEquipID == OldEntryID)
+                    if (Equip.ConditionBoltID == OldEntryID)
                     {
-                        Equip.IfEquipID = NewEntryID;
+                        Equip.ConditionBoltID = NewEntryID;
                     }
                     Char.equipLinks[i] = Equip;
                 }
@@ -697,9 +697,9 @@ namespace SSXMultiTool.Tools
                 for (int i = 0; i < Char.defaultOutfits.Count; i++)
                 {
                     var Equip = Char.defaultOutfits[i];
-                    if (Equip.ItemID == tempEntry.ItemID)
+                    if (Equip.BoltID == tempEntry.BoltID)
                     {
-                        Equip.CategoryID = tempEntry.category;
+                        Equip.ClassID = tempEntry.category;
                     }
                     Char.defaultOutfits[i] = Equip;
                 }
@@ -707,19 +707,19 @@ namespace SSXMultiTool.Tools
                 tempEntry.buyable = BoltBuy.Checked;
                 tempEntry.menuOrder = (int)BoltMenuOrder.Value;
                 tempEntry.unkownInt5 = (int)BoltUnkown7.Value;
-                tempEntry.weight = (int)BoltFillBar.Value;
+                tempEntry.ItemLimitWeight = (int)BoltFillBar.Value;
                 tempEntry.Cost = (int)BoltCost.Value;
-                tempEntry.FileID = (int)BoltFileID.Value;
+                tempEntry.PartSlot = (int)BoltFileID.Value;
 
                 tempEntry.SpecialID = (int)BoltSpecialOne.Value;
                 tempEntry.SpecialID2 = (int)BoltSpecialTwo.Value;
                 tempEntry.SpecialID3 = (int)BoltSpecialThree.Value;
 
-                tempEntry.itemName = BoltName.Text;
-                tempEntry.ModelID = BoltModelID.Text;
-                tempEntry.ModelID2 = BoltModelIDTwo.Text;
-                tempEntry.ModelID3 = BoltModelIDThree.Text;
-                tempEntry.ModelID4 = BoltModelIDFour.Text;
+                tempEntry.Name = BoltName.Text;
+                tempEntry.ModelHigh = BoltModelID.Text;
+                tempEntry.ModelMedium = BoltModelIDTwo.Text;
+                tempEntry.ModelLow = BoltModelIDThree.Text;
+                tempEntry.ModelShadow = BoltModelIDFour.Text;
                 tempEntry.ModelPath = BoltModelPath.Text;
                 if (tempEntry.SmallIcon != BoltIconPath.Text || tempEntry.TexturePath != BoltTexturePath.Text)
                 {
@@ -728,7 +728,7 @@ namespace SSXMultiTool.Tools
                     //LoadImages();
                 }
 
-                tempEntry.unkownInt6 = (int)BoltUnkown9.Value;
+                tempEntry.Flags = (int)BoltUnkown9.Value;
 
                 Char.entries[Index] = tempEntry;
                 BoltPS2Handler.characters[Index1] = Char;
@@ -745,22 +745,22 @@ namespace SSXMultiTool.Tools
 
                 bool Found = false;
 
-                for (int i = 0; i < BoltPS2Handler.characters[Index1].handMatch.Count; i++)
+                for (int i = 0; i < BoltPS2Handler.characters[Index1].nisModelPairs.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[Index1].handMatch[i].LeftHand == BoltPS2Handler.characters[Index1].entries[Index].ItemID)
+                    if (BoltPS2Handler.characters[Index1].nisModelPairs[i].NisBoltID == BoltPS2Handler.characters[Index1].entries[Index].BoltID)
                     {
                         Found = true;
                         if (HandComboList.SelectedIndex == 0)
                         {
-                            BoltPS2Handler.characters[Index1].handMatch.RemoveAt(i);
+                            BoltPS2Handler.characters[Index1].nisModelPairs.RemoveAt(i);
                             return;
                         }
 
-                        var Item = BoltPS2Handler.characters[Index1].handMatch[i];
+                        var Item = BoltPS2Handler.characters[Index1].nisModelPairs[i];
 
-                        Item.RightHand = BoltPS2Handler.characters[Index1].entries[HandComboList.SelectedIndex - 1].ItemID;
+                        Item.RaceBoltID = BoltPS2Handler.characters[Index1].entries[HandComboList.SelectedIndex - 1].BoltID;
 
-                        BoltPS2Handler.characters[BoltCharacter.SelectedIndex].handMatch[DefaultOutfitList.SelectedIndex] = Item;
+                        BoltPS2Handler.characters[BoltCharacter.SelectedIndex].nisModelPairs[DefaultOutfitList.SelectedIndex] = Item;
 
                     }
                 }
@@ -769,13 +769,13 @@ namespace SSXMultiTool.Tools
                 {
                     var Char = BoltPS2Handler.characters[Index1];
 
-                    var Hand = new HandMatch();
+                    var Hand = new NisModelPair();
 
                     Hand.CharID = Index1;
-                    Hand.LeftHand = Char.entries[Index].ItemID;
-                    Hand.RightHand = Char.entries[HandComboList.SelectedIndex - 1].ItemID;
+                    Hand.NisBoltID = Char.entries[Index].BoltID;
+                    Hand.RaceBoltID = Char.entries[HandComboList.SelectedIndex - 1].BoltID;
 
-                    Char.handMatch.Add(Hand);
+                    Char.nisModelPairs.Add(Hand);
 
                     BoltPS2Handler.characters[Index1] = Char;
                 }
@@ -797,12 +797,12 @@ namespace SSXMultiTool.Tools
             var NewOutfit = new DefaultOutfit();
 
             NewOutfit.CharID = BoltCharacter.SelectedIndex;
-            NewOutfit.ItemID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].ItemID;
-            NewOutfit.CategoryID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].category;
+            NewOutfit.BoltID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].BoltID;
+            NewOutfit.ClassID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].category;
 
             BoltPS2Handler.characters[BoltCharacter.SelectedIndex].defaultOutfits.Add(NewOutfit);
 
-            DefaultOutfitList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].itemName);
+            DefaultOutfitList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].Name);
         }
 
         private void CharDatatoolStripButton_Click(object sender, EventArgs e)
@@ -872,18 +872,17 @@ namespace SSXMultiTool.Tools
             var NewEquip = new EquipLink();
             int Index = int.Parse(BoltPS2TreeView.SelectedNode.Name);
             NewEquip.CharacterID = BoltCharacter.SelectedIndex;
-            NewEquip.MainItemID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[Index].ItemID;
-            NewEquip.MainItemEquip = 0;
+            NewEquip.BoltID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[Index].BoltID;
+            NewEquip.OnEquip = 0;
 
             NewEquip.UnkownInt2 = 0;
-            NewEquip.IfEquipBool = 0;
-            NewEquip.IfEquipID = -1;
+            NewEquip.ConditionEquipped = 0;
+            NewEquip.ConditionBoltID = -1;
 
             NewEquip.UnkownInt5 = 0;
-            NewEquip.UnkownInt6 = 0;
 
-            NewEquip.SecondaryItemID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].ItemID;
-            NewEquip.SecondaryItemEquip = 0;
+            NewEquip.TargetBoltID = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].BoltID;
+            NewEquip.TargetEquipped = 0;
 
             //Set it at the end of this items equip link list
             bool StartOfItem = false;
@@ -893,7 +892,7 @@ namespace SSXMultiTool.Tools
             {
                 if (StartOfItem)
                 {
-                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].MainItemID != NewEquip.MainItemID)
+                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].BoltID != NewEquip.BoltID)
                     {
                         Found = true;
                         BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks.Insert(i, NewEquip);
@@ -902,7 +901,7 @@ namespace SSXMultiTool.Tools
                 }
                 else
                 {
-                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].MainItemID == NewEquip.MainItemID)
+                    if (BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks[i].BoltID == NewEquip.BoltID)
                     {
                         StartOfItem = true;
                     }
@@ -916,7 +915,7 @@ namespace SSXMultiTool.Tools
 
             EquipList.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].equipLinks.IndexOf(NewEquip));
 
-            EquipLinkList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].ItemID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].itemName);
+            EquipLinkList.Items.Add(BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].BoltID + " - " + BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[0].Name);
         }
 
         private void EquipLinkRemove_Click(object sender, EventArgs e)
@@ -940,7 +939,7 @@ namespace SSXMultiTool.Tools
                 //Get IDs
                 int Index1 = BoltCharacter.SelectedIndex;
                 int Index = int.Parse(BoltPS2TreeView.SelectedNode.Name);
-                int OldItemID = BoltPS2Handler.characters[Index1].entries[Index].ItemID;
+                int OldItemID = BoltPS2Handler.characters[Index1].entries[Index].BoltID;
                 //Remove from Entries List
                 BoltPS2Handler.characters[Index1].entries.RemoveAt(Index);
 
@@ -951,9 +950,9 @@ namespace SSXMultiTool.Tools
                 {
                     var Entry = BoltPS2Handler.characters[Index1].entries[i];
 
-                    if (Entry.ParentID == OldItemID)
+                    if (Entry.ParentBoltID == OldItemID)
                     {
-                        Entry.ParentID = -1;
+                        Entry.ParentBoltID = -1;
                     }
                     if (Entry.category == OldItemID)
                     {
@@ -966,16 +965,16 @@ namespace SSXMultiTool.Tools
                 //EquipLinks
                 for (int i = 0; i < BoltPS2Handler.characters[Index1].equipLinks.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[Index1].equipLinks[i].IfEquipID == OldItemID)
+                    if (BoltPS2Handler.characters[Index1].equipLinks[i].ConditionBoltID == OldItemID)
                     {
                         var EquipEntry = BoltPS2Handler.characters[Index1].equipLinks[i];
 
-                        EquipEntry.IfEquipID = -1;
+                        EquipEntry.ConditionBoltID = -1;
 
                         BoltPS2Handler.characters[Index1].equipLinks[i] = EquipEntry;
                     }
 
-                    if (BoltPS2Handler.characters[Index1].equipLinks[i].SecondaryItemEquip == OldItemID || BoltPS2Handler.characters[Index1].equipLinks[i].MainItemID == OldItemID)
+                    if (BoltPS2Handler.characters[Index1].equipLinks[i].TargetEquipped == OldItemID || BoltPS2Handler.characters[Index1].equipLinks[i].BoltID == OldItemID)
                     {
                         BoltPS2Handler.characters[Index1].equipLinks.RemoveAt(i);
                         i--;
@@ -985,7 +984,7 @@ namespace SSXMultiTool.Tools
                 //DefaultOutfit
                 for (int i = 0; i < BoltPS2Handler.characters[Index1].defaultOutfits.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[Index1].defaultOutfits[i].ItemID == OldItemID)
+                    if (BoltPS2Handler.characters[Index1].defaultOutfits[i].BoltID == OldItemID)
                     {
                         BoltPS2Handler.characters[Index1].defaultOutfits.RemoveAt(i);
                         i--;
@@ -993,11 +992,11 @@ namespace SSXMultiTool.Tools
                 }
 
                 //NisLink
-                for (int i = 0; i < BoltPS2Handler.characters[Index1].handMatch.Count; i++)
+                for (int i = 0; i < BoltPS2Handler.characters[Index1].nisModelPairs.Count; i++)
                 {
-                    if (BoltPS2Handler.characters[Index1].handMatch[i].LeftHand == OldItemID || BoltPS2Handler.characters[Index1].handMatch[i].RightHand == OldItemID)
+                    if (BoltPS2Handler.characters[Index1].nisModelPairs[i].NisBoltID == OldItemID || BoltPS2Handler.characters[Index1].nisModelPairs[i].RaceBoltID == OldItemID)
                     {
-                        BoltPS2Handler.characters[Index1].handMatch.RemoveAt(i);
+                        BoltPS2Handler.characters[Index1].nisModelPairs.RemoveAt(i);
                         i--;
                     }
                 }
@@ -1023,40 +1022,40 @@ namespace SSXMultiTool.Tools
             //Do a check and take the next free id
             int Highest = -1;
 
-            itemEntries.ItemID = -1;
+            itemEntries.BoltID = -1;
             for (int i = 0; i < BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Count; i++)
             {
-                if (Highest <= BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID)
+                if (Highest <= BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID)
                 {
-                    Highest = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].ItemID + 1;
+                    Highest = BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries[i].BoltID + 1;
                 }
             }
-            itemEntries.ItemID = Highest;
+            itemEntries.BoltID = Highest;
 
 
-            itemEntries.ParentID = -1;
+            itemEntries.ParentBoltID = -1;
             itemEntries.category = -1;
             itemEntries.buyable = false;
             itemEntries.menuOrder = 0;
             itemEntries.unkownInt5 = 117;
-            itemEntries.weight = 0;
+            itemEntries.ItemLimitWeight = 0;
             itemEntries.Cost = 0;
-            itemEntries.FileID = -1;
+            itemEntries.PartSlot = -1;
 
             itemEntries.SpecialID = -1;
             itemEntries.SpecialID2 = -1;
             itemEntries.SpecialID3 = -1;
 
-            itemEntries.itemName = "New Item";
-            itemEntries.ModelID = "";
-            itemEntries.ModelID2 = "";
-            itemEntries.ModelID3 = "";
-            itemEntries.ModelID4 = "";
+            itemEntries.Name = "New Item";
+            itemEntries.ModelHigh = "";
+            itemEntries.ModelMedium = "";
+            itemEntries.ModelLow = "";
+            itemEntries.ModelShadow = "";
             itemEntries.ModelPath = "";
             itemEntries.TexturePath = "";
             itemEntries.SmallIcon = "";
 
-            itemEntries.unkownInt6 = 0;
+            itemEntries.Flags = 0;
 
             BoltPS2Handler.characters[BoltCharacter.SelectedIndex].entries.Add(itemEntries);
 
